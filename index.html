@@ -1,164 +1,59 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EventFlow | Online Event Management</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENTO | Modern Events</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons for those professional touches -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="topbar">
-      <div class="brand">EventFlow</div>
-      <nav class="nav-links">
-        <a href="#events" class="nav-link">Events</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#features" class="nav-link">Features</a>
-      </nav>
-      <div class="top-actions">
-        <button class="btn btn-secondary" id="open-login">Login</button>
-        <button class="btn btn-primary" id="open-register">Register</button>
-      </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">EVENTO</div>
+        <div class="nav-links">
+            <a href="#">Explore</a>
+            <a href="#">Pricing</a>
+            <a href="#">Host an Event</a>
+        </div>
+        <div class="nav-actions">
+            <i data-lucide="search"></i>
+            <button class="btn-signin">Sign In</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Experiences that <span class="highlight">stick with you.</span></h1>
+        <p>Discover, book, and manage world-class events. From local workshops to global concerts, we've got your ticket ready.</p>
+        <div class="hero-btns">
+            <button class="btn-dark">Browse Events</button>
+            <button class="btn-outline">List Your Event</button>
+        </div>
     </header>
 
-    <main>
-      <section class="hero" id="hero">
-        <div class="hero-copy">
-          <span class="eyebrow">Manage events with confidence</span>
-          <h1>Discover, book, and manage events from a modern digital platform.</h1>
-          <p>EventFlow brings organizers, attendees, and administrators together in one elegant, responsive experience.</p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" id="reserve-now">Explore Events</button>
-            <a href="#features" class="link-secondary">See platform features</a>
-          </div>
+    <!-- Event Section -->
+    <main class="container">
+        <div class="section-header">
+            <h2>Upcoming Events</h2>
+            <div class="filter-tabs">
+                <button class="tab active" onclick="filterEvents('All')">All</button>
+                <button class="tab" onclick="filterEvents('Music')">Music</button>
+                <button class="tab" onclick="filterEvents('Tech')">Tech</button>
+                <button class="tab" onclick="filterEvents('Food')">Food</button>
+            </div>
         </div>
-        <div class="hero-card">
-          <div class="hero-card-header">
-            <span>Featured Event</span>
-            <div class="badge">Live</div>
-          </div>
-          <h2>City Lights Music Festival</h2>
-          <p>Join thousands for a spectacular night of live music, immersive art, and unforgettable memories.</p>
-          <div class="stats-grid">
-            <div><strong>5K+</strong><span>Attendees</span></div>
-            <div><strong>4.9</strong><span>Rating</span></div>
-            <div><strong>3 days</strong><span>Duration</span></div>
-          </div>
-        </div>
-      </section>
 
-      <section class="feature-strip">
-        <article>
-          <h3>Secure booking</h3>
-          <p>Fast checkout for tickets with secure verification and personalized digital tickets.</p>
-        </article>
-        <article>
-          <h3>Organizer control</h3>
-          <p>Create events, track sales, publish announcements, and manage bookings in real time.</p>
-        </article>
-        <article>
-          <h3>Responsive access</h3>
-          <p>Fully optimized for desktop, tablet, and mobile — designed to look great on any device.</p>
-        </article>
-      </section>
-
-      <section class="section-heading" id="events">
-        <div>
-          <span class="eyebrow">Upcoming events</span>
-          <h2>Browse experiences across every category.</h2>
-        </div>
-        <button class="btn btn-secondary" id="view-all-events">View all events</button>
-      </section>
-
-      <section class="event-carousel" id="event-list"></section>
-
-      <section class="section-grid" id="features">
-        <article class="feature-card">
-          <h3>Interactive booking flow</h3>
-          <p>Simple ticket selection, quick checkout, and digital ticket generation with a reference code.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Personal dashboards</h3>
-          <p>Bookers, organizers, and admins each get tailored dashboards with their actions and stats.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Reviews & feedback</h3>
-          <p>Attendees can submit ratings and feedback after attending events to help organizers improve.</p>
-        </article>
-      </section>
-
-      <section class="section-heading" id="about">
-        <div>
-          <span class="eyebrow">Why EventFlow?</span>
-          <h2>Centralized event management for modern teams and engaged audiences.</h2>
-        </div>
-      </section>
-
-      <section class="dashboard-preview">
-        <div class="dashboard-copy">
-          <h3>Real-time organizer insights</h3>
-          <p>Track ticket sales, attendance, and event performance from one intuitive admin console.</p>
-          <ul>
-            <li>Revenue summary</li>
-            <li>Booking trends</li>
-            <li>Message and notifications center</li>
-          </ul>
-        </div>
-        <div class="dashboard-card">
-          <div class="dashboard-row">
-            <div><strong>248</strong><span>Bookings</span></div>
-            <div><strong>$12.4K</strong><span>Revenue</span></div>
-          </div>
-          <div class="dashboard-row">
-            <div><strong>7</strong><span>Active Events</span></div>
-            <div><strong>4.8</strong><span>Avg Rating</span></div>
-          </div>
-          <div class="dashboard-status">
-            <span>Latest announcement</span>
-            <p>New seasonal ticket packages are now available for summer events.</p>
-          </div>
-        </div>
-      </section>
+        <!-- This is where JS will inject the cards -->
+        <div class="event-grid" id="event-grid"></div>
     </main>
 
-    <footer class="site-footer">
-      <div>EventFlow © 2026. Built for event discovery, management, and secure ticketing.</div>
-      <div class="footer-links">
-        <a href="#hero">Home</a>
-        <a href="#events">Events</a>
-        <a href="#about">About</a>
-      </div>
-    </footer>
-  </div>
-
-  <div class="modal hidden" id="auth-modal">
-    <div class="modal-panel">
-      <button class="close-btn" id="close-auth">✕</button>
-      <div class="modal-tabs">
-        <button class="tab active" data-mode="login">Login</button>
-        <button class="tab" data-mode="register">Register</button>
-      </div>
-      <div class="modal-body" id="auth-body"></div>
-    </div>
-  </div>
-
-  <div class="modal hidden" id="event-modal">
-    <div class="modal-panel modal-large">
-      <button class="close-btn" id="close-event">✕</button>
-      <div id="event-detail"></div>
-    </div>
-  </div>
-
-  <div class="modal hidden" id="notification-modal">
-    <div class="modal-panel modal-sm">
-      <button class="close-btn" id="close-notification">✕</button>
-      <div id="notification-content"></div>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initializes the icons
+        lucide.createIcons();
+    </script>
 </body>
 </html>
